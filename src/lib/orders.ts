@@ -1,4 +1,5 @@
 import { CustomerNames, Order, SortDirection, Status } from "@/types/type";
+import { dateFormatter, totalFormatter } from "./formatters";
 
 export function filterOrders(
   orders: Order[],
@@ -6,18 +7,19 @@ export function filterOrders(
   selectedStatus: Status | "All",
   searchTerm: string,
 ): Order[] {
-  const normalTerm = searchTerm.trim().toLowerCase();
-  const idTerm = searchTerm.trim().replace("#", "");
-
+  
+  const term = searchTerm.trim().toLocaleLowerCase();
   return orders.filter((order) => {
-    const searchFilter = Object.entries(order).some(([key, value]) => {
-      const v =
-        key === "customerId"
-          ? getCustomerName(order.customerId, customerNames)
-          : value;
-      const term = key === "id" ? idTerm : normalTerm;
-      return String(v).toLowerCase().includes(term);
-    });
+    const searchable = [
+      `#${order.id}`,
+      customerNames.get(order.customerId),
+      dateFormatter.format(new Date(order.date)),
+      order.status,
+      totalFormatter.format(order.total),
+    ];
+    const searchFilter = searchable.some((v) =>
+      v?.toLocaleLowerCase().includes(term),
+    );
     const statusFilter =
       selectedStatus === "All" ? true : order.status === selectedStatus;
 
