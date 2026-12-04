@@ -31,10 +31,11 @@ export async function DELETE(
   const orderIndex = orders.findIndex((order) => order.id === id);
   if (orderIndex < 0) {
     return NextResponse.json(
-      { error: "Order not found for deleting" },
+      { error: "Order wasn't found for deleting" },
       { status: 404 },
     );
   }
+
   orders.splice(orderIndex, 1);
   return NextResponse.json({ status: 204 });
 }

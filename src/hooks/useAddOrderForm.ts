@@ -7,12 +7,13 @@ const INITIAL_FORM: NewOrderData = {
   name: "",
   status: "Pending",
   total: 0,
+  customerId: "new",
 };
 
 export function useAddOrderForm() {
   const [newOrderData, setNewOrderData] = useState<NewOrderData>(INITIAL_FORM);
 
-  function handleNewCustomerValue(e: React.ChangeEvent<HTMLInputElement>) {
+  function handleNewCustomerName(e: React.ChangeEvent<HTMLInputElement>) {
     setNewOrderData((prev) => ({ ...prev, name: e.target.value }));
   }
   function handleNewStatusValue(e: React.ChangeEvent<HTMLSelectElement>) {
@@ -24,15 +25,19 @@ export function useAddOrderForm() {
   function handleNewTotalValue(e: React.ChangeEvent<HTMLInputElement>) {
     setNewOrderData((prev) => ({ ...prev, total: Number(e.target.value) }));
   }
+  function handleCustomerId(e: React.ChangeEvent<HTMLSelectElement>) {
+    setNewOrderData((perv) => ({ ...perv, customerId: e.target.value }));
+  }
 
   function resetForm() {
     setNewOrderData(INITIAL_FORM);
   }
   return {
     newOrderData,
-    handleNewCustomerValue,
+    handleNewCustomerName,
     handleNewStatusValue,
     handleNewTotalValue,
+    handleCustomerId,
     resetForm,
   };
 }

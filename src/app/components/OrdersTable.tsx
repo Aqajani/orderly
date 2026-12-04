@@ -1,14 +1,18 @@
-import { Order, Status } from "@/types/type";
+import { CustomerNames, Order, Status } from "@/types/type";
 import OrderRow from "./OrderRow";
-import { totalFormatter , dateFormatter } from "@/lib/formatters";
+import { totalFormatter, dateFormatter } from "@/lib/formatters";
+import { getCustomerName } from "@/lib/orders";
 
 interface OrdersTableProps {
   orders: Order[];
+  customerNames:  CustomerNames;
   onStatusUpdate: (orderID: string, newStatus: Status) => void;
   onOrderDelete: (orderID: string) => void;
 }
+
 const OrdersTable = ({
   orders,
+  customerNames,
   onStatusUpdate,
   onOrderDelete,
 }: OrdersTableProps) => {
@@ -31,7 +35,7 @@ const OrdersTable = ({
               <OrderRow
                 key={order.id}
                 id={order.id}
-                name={order.name}
+                name={getCustomerName(order.customerId, customerNames)}
                 date={dateFormatter.format(new Date(order.date))}
                 status={order.status}
                 total={totalFormatter.format(order.total)}

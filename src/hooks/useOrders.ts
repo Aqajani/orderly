@@ -1,7 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { OrdersState, Order, Status, NewOrderData } from "@/types/type";
+import { useState, useEffect, useMemo } from "react";
+import {
+  OrdersState,
+  Order,
+  Customer,
+  Status,
+  NewOrderData,
+} from "@/types/type";
+
+const EMPTY: Customer[] = [];
 
 export function useOrders() {
   const [ordersState, setOrdersState] = useState<OrdersState>({
@@ -12,19 +20,38 @@ export function useOrders() {
   useEffect(() => {
     async function loadOrders() {
       try {
-        const response = await fetch("/api/orders");
-        if (response.ok) {
-          const data = await response.json();
-          setOrdersState({ status: "success", orders: data });
+        const [ordersResp, customersResp] = await Promise.all([
+          fetch("/api/orders"),
+          fetch("/api/customers"),
+        ]);
+        if (ordersResp.ok && customersResp.ok) {
+          const orderResult: Order[] = await ordersResp.json();
+          const customersResult: Customer[] = await customersResp.json();
+          setOrdersState({
+            status: "success",
+            orders: orderResult,
+            customers: customersResult,
+          });
         } else {
-          throw new Error("fail");
+          throw new Error(
+            `failed to GET with status ${ordersResp.status} and ${customersResp.status}`,
+          );
         }
       } catch (e) {
-        setOrdersState({ status: "error", message: String(e) });
+        setOrdersState({ status: "error", message: "failed to load data" });
+        console.error(e);
       }
     }
     loadOrders();
   }, []);
+
+  const customers =
+    ordersState.status === "success" ? ordersState.customers : EMPTY;
+
+  const customerNames = useMemo(
+    () => new Map(customers.map((c) => [c.id, c.name])),
+    [customers],
+  );
 
   async function statusUpdateHandler(orderID: string, newStatus: Status) {
     try {
@@ -93,11 +120,19 @@ export function useOrders() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newOrderData),
       });
+
       if (response.ok) {
-        const data: Order = await response.json();
+        const data: { newOrder: Order; newCustomer: Customer | null } =
+          await response.json();
         setOrdersState((prev) => {
           if (prev.status === "success") {
-            return { ...prev, orders: [...prev.orders, data] };
+            return !data.newCustomer
+              ? { ...prev, orders: [...prev.orders, data.newOrder] }
+              : {
+                  ...prev,
+                  orders: [...prev.orders, data.newOrder],
+                  customers: [...prev.customers, data.newCustomer],
+                };
           } else {
             return prev;
           }
@@ -117,6 +152,7 @@ export function useOrders() {
   return {
     ordersState,
     actionError,
+    customerNames,
     statusUpdateHandler,
     orderDeleteHandler,
     addOrder,

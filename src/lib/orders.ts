@@ -1,16 +1,22 @@
-import { Order, SortDirection, Status } from "@/types/type";
+import { CustomerNames, Order, SortDirection, Status } from "@/types/type";
 
 export function filterOrders(
   orders: Order[],
+  customerNames: CustomerNames,
   selectedStatus: Status | "All",
   searchTerm: string,
 ): Order[] {
   const normalTerm = searchTerm.trim().toLowerCase();
   const idTerm = searchTerm.trim().replace("#", "");
+
   return orders.filter((order) => {
     const searchFilter = Object.entries(order).some(([key, value]) => {
+      const v =
+        key === "customerId"
+          ? getCustomerName(order.customerId, customerNames)
+          : value;
       const term = key === "id" ? idTerm : normalTerm;
-      return String(value).toLowerCase().includes(term);
+      return String(v).toLowerCase().includes(term);
     });
     const statusFilter =
       selectedStatus === "All" ? true : order.status === selectedStatus;
@@ -41,7 +47,7 @@ export function calculateStats(orders: Order[]) {
     .filter((order) => order.status === "Completed")
     .reduce((acc, curr) => acc + curr.total, 0);
 
-  const totalCustomers = new Set(orders.map((order) => order.name)).size;
+  const totalCustomers = new Set(orders.map((order) => order.customerId)).size;
 
   const totalOrders = orders.length;
 
@@ -55,4 +61,13 @@ export function calculateStats(orders: Order[]) {
     totalOrders,
     totalPending,
   };
+}
+
+export function getCustomerName(
+  customerId: string,
+  customerNames: CustomerNames,
+) {
+  const name = customerNames.get(customerId);
+  if (name === undefined) return "Unknown customer";
+  return name;
 }

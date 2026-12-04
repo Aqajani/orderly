@@ -14,6 +14,7 @@ export default function Home() {
   const {
     ordersState,
     actionError,
+    customerNames,
     statusUpdateHandler,
     orderDeleteHandler,
     addOrder,
@@ -31,9 +32,10 @@ export default function Home() {
 
   const {
     newOrderData,
-    handleNewCustomerValue,
+    handleNewCustomerName,
     handleNewStatusValue,
     handleNewTotalValue,
+    handleCustomerId,
     resetForm,
   } = useAddOrderForm();
 
@@ -45,7 +47,12 @@ export default function Home() {
 
   const orders = ordersState.status === "success" ? ordersState.orders : [];
 
-  const filteredOrders = filterOrders(orders, selectedStatus, searchTerm);
+  const filteredOrders = filterOrders(
+    orders,
+    customerNames,
+    selectedStatus,
+    searchTerm,
+  );
   const sortedOrders = sortOrders(filteredOrders, selectedSort);
   const { totalSales, totalCustomers, totalOrders, totalPending } =
     calculateStats(orders);
@@ -56,6 +63,7 @@ export default function Home() {
   if (ordersState.status === "error") {
     return <p>{ordersState.message}</p>;
   }
+
   return (
     <div id="container" className="flex flex-col gap-6">
       <div
@@ -89,17 +97,21 @@ export default function Home() {
         onSortChange={sortChangeHandler}
       />
       <AddOrderForm
-        customerValue={newOrderData.name}
+        customerName={newOrderData.name}
         statusValue={newOrderData.status}
         totalValue={newOrderData.total}
-        onNewCustomerValue={handleNewCustomerValue}
+        customers={ordersState.customers}
+        customerId={newOrderData.customerId}
+        onNewCustomerName={handleNewCustomerName}
         onNewStatusValue={handleNewStatusValue}
         onNewTotalValue={handleNewTotalValue}
+        onCustomerId={handleCustomerId}
         onSubmit={handleSubmit}
       />
       {actionError && <p className="text-red-500">{actionError}</p>}
       <OrdersTable
         orders={sortedOrders}
+        customerNames={customerNames}
         onStatusUpdate={statusUpdateHandler}
         onOrderDelete={orderDeleteHandler}
       />

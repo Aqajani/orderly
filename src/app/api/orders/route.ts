@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
 import { orders } from "@/data/orders";
-import { NewOrderData, Order, STATUSES } from "@/types/type";
+import { customers } from "@/data/customers";
+import { Customer, NewOrderData, Order, STATUSES } from "@/types/type";
 
 let nextId: number = 1007; //Known limitation
+let nextCustomerId: number = 6; //Known limitation
 
 export async function GET() {
   return NextResponse.json(orders, { status: 200 });
@@ -11,7 +13,22 @@ export async function GET() {
 export async function POST(request: Request) {
   const body: NewOrderData = await request.json(); //Known limitation
 
-  const name = typeof body.name === "string" ? body.name.trim() : "";
+  const customerNames = new Map(customers.map((c) => [c.id, c.name]));
+  const isNew = body.customerId === "new";
+  const existingName = customerNames.get(body.customerId);
+  const name = isNew
+    ? typeof body.name === "string"
+      ? body.name.trim()
+      : ""
+    : existingName || "";
+
+  if (!isNew && !existingName) {
+    return NextResponse.json(
+      { error: "Customer was not found" },
+      { status: 404 },
+    );
+  }
+
   const conditions = {
     isNameValid: /^[\p{L} ]+$/u.test(name),
     isStatusValid: STATUSES.includes(body.status),
@@ -32,13 +49,31 @@ export async function POST(request: Request) {
     );
   } //early return
 
+  if (existingName) {
+    const newOrder: Order = {
+      id: String(nextId++),
+      customerId: body.customerId,
+      status: body.status,
+      date: new Date().toISOString(),
+      total: body.total,
+    };
+    orders.push(newOrder);
+    return NextResponse.json({ newOrder, newCustomer: null }, { status: 201 });
+  }
+
+  const newCustomer: Customer = {
+    id: `c${nextCustomerId++}`,
+    name: name,
+  };
+  customers.push(newCustomer);
+
   const newOrder: Order = {
     id: String(nextId++),
-    name: name,
+    customerId: newCustomer.id,
     status: body.status,
     date: new Date().toISOString(),
     total: body.total,
   };
   orders.push(newOrder);
-  return NextResponse.json(newOrder, { status: 201 });
+  return NextResponse.json({ newOrder, newCustomer }, { status: 201 });
 }
