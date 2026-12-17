@@ -31,3 +31,15 @@ export interface Customer {
   name: string;
 }
 export type CustomerNames = Map<string, string>;
+export interface OrderRow {
+  id: number;
+  customer_id: number;
+  status: Status;
+  total: number | string;
+  created_at: string;
+}
+export interface CustomerRow {
+  id: number;
+  name: string;
+  created_at: string;
+}

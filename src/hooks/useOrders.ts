@@ -74,11 +74,14 @@ export function useOrders() {
         });
         setActionError(null);
       } else {
-        throw new Error(`PATCH failed with status ${response.status}`);
+        const error = await response.json();
+        throw new Error(error.error);
       }
     } catch (e) {
-      setActionError("Failed to update the order status");
-      console.error(e);
+      setActionError(
+        `Failed to update the order status. "${e instanceof Error ? e.message : e}"`,
+      );
+      console.error("PATCH failed:", e);
     }
   }
 
@@ -103,15 +106,18 @@ export function useOrders() {
         });
         setActionError(null);
       } else {
-        throw new Error(`DELETE failed with status ${response.status}`);
+        const error = await response.json();
+        throw new Error(error.error);
       }
     } catch (e) {
-      setActionError("Failed to delete the order");
-      console.error(e);
+      setActionError(
+        `Failed to delete the order. "${e instanceof Error ? e.message : e}"`,
+      );
+      console.error("DELETE failed:", e);
     }
   }
 
-  async function addOrder(newOrderData: NewOrderData):Promise<boolean> {
+  async function addOrder(newOrderData: NewOrderData): Promise<boolean> {
     if (ordersState.status !== "success") return false;
 
     try {
@@ -140,11 +146,14 @@ export function useOrders() {
         setActionError(null);
         return true;
       } else {
-        throw new Error(`POST failed with status ${response.status}`);
+        const error = await response.json();
+        throw new Error(error.error);
       }
     } catch (e) {
-      setActionError("Failed to add the order");
-      console.error(e);
+      setActionError(
+        `Failed to add the order. "${e instanceof Error ? e.message : e}"`,
+      );
+      console.error("POST failed:", e);
       return false;
     }
   }
