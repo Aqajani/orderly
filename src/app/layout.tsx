@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
+import Sidebar from "@/components/Sidebar";
 
 export const metadata: Metadata = {
   title: "Orderly",
@@ -12,7 +13,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className="h-full antialiased">
       <body>
         <div id="dashboard" className="flex min-h-screen">
-          <aside className="w-48">sidebar</aside>
+          <Sidebar/>
           <div id="main-section" className="flex flex-col flex-1">
             <Header />
             <main className="">{children}</main>
