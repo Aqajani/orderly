@@ -65,7 +65,7 @@ export default function Home() {
   }
 
   return (
-    <div id="container" className="flex flex-col gap-6">
+    <div id="container" className="flex flex-col gap-6 ml-3">
       <div
         id="cards"
         className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4"

@@ -26,7 +26,7 @@ const AddOrderForm = ({
   onSubmit,
 }: AddOrderFormProps) => {
   return (
-    <div id="container" className="group max-w-1/5">
+    <div id="form-container" className="group max-w-1/5">
       <button
         type="button"
         className="w-fit mb-2 p-1 cursor-pointer text-left border rounded-xl text-sky-500"
