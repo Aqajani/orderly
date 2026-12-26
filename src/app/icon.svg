@@ -1,0 +1,120 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <!-- Background gradient -->
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080D45"/>
+      <stop offset="35%" stop-color="#0755D9"/>
+      <stop offset="70%" stop-color="#0736C9"/>
+      <stop offset="100%" stop-color="#080B50"/>
+    </linearGradient>
+
+    <!-- Cyan highlight -->
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08E5F5"/>
+      <stop offset="100%" stop-color="#087BFF"/>
+    </linearGradient>
+
+    <!-- Purple wave -->
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B517F5"/>
+      <stop offset="55%" stop-color="#6124F5"/>
+      <stop offset="100%" stop-color="#103BFF"/>
+    </linearGradient>
+
+    <!-- Letter gradient -->
+    <linearGradient id="letter" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D8EEFF"/>
+      <stop offset="40%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D8D0FF"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+
+    <clipPath id="clip">
+      <rect width="512" height="512" rx="76"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#clip)">
+
+    <!-- Background -->
+    <rect width="512" height="512" fill="url(#background)"/>
+
+    <!-- Cyan upper wave -->
+    <path
+      d="M-30 20
+         Q100 -30 250 0
+         L540 0
+         L540 210
+         Q440 110 320 145
+         Q200 180 130 260
+         L-30 340Z"
+      fill="url(#cyan)"
+      opacity=".95"
+    />
+
+    <!-- Main blue layer -->
+    <path
+      d="M-20 100
+         Q120 20 250 80
+         Q370 130 530 35
+         L530 400
+         Q400 500 260 460
+         Q100 430 -20 510Z"
+      fill="#0928A9"
+      opacity=".55"
+    />
+
+    <!-- Bottom flowing wave -->
+    <path
+      d="M-20 400
+         Q100 340 220 390
+         Q350 450 530 250
+         L530 540
+         L-20 540Z"
+      fill="url(#purple)"
+    />
+
+    <!-- Inner wave highlight -->
+    <path
+      d="M-20 450
+         Q120 370 250 420
+         Q390 460 530 310"
+      fill="none"
+      stroke="#A88BFF"
+      stroke-width="2"
+      opacity=".3"
+    />
+
+    <!-- O shadow -->
+    <circle
+      cx="256" cy="254" r="151"
+      fill="#00052E"
+      opacity=".5"
+      filter="url(#shadow)"
+    />
+
+    <!-- Main O -->
+    <circle
+      cx="256" cy="250" r="137"
+      fill="none"
+      stroke="url(#letter)"
+      stroke-width="68"
+    />
+
+    <!-- Subtle upper highlight -->
+    <path
+      d="M145 164
+         A137 137 0 0 1 360 160"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="3"
+      stroke-linecap="round"
+      opacity=".65"
+    />
+
+  </g>
+</svg>
