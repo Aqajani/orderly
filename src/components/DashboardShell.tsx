@@ -15,7 +15,7 @@ const DashboardShell = ({ children }: { children: React.ReactNode }) => {
     <div id="dashboard" className="flex">
       <Sidebar isOpen={isOpen} onClose={handleClose} />
 
-      <div id="main-section" className="flex flex-col flex-1">
+      <div id="main-section" className="min-w-0 flex flex-col flex-1">
         <Header onOpen={handleOpen} />
 
         <main>{children}</main>
