@@ -12,11 +12,11 @@ const DashboardShell = ({ children }: { children: React.ReactNode }) => {
     setIsOpen(false);
   }
   return (
-    <div id="dashboard" className="flex min-h-screen">
-      {isOpen ? <Sidebar onClose={handleClose} /> : null}
+    <div id="dashboard" className="flex">
+      <Sidebar isOpen={isOpen} onClose={handleClose} />
 
       <div id="main-section" className="flex flex-col flex-1">
-        <Header isOpen={isOpen} onOpen={handleOpen} />
+        <Header onOpen={handleOpen} />
 
         <main>{children}</main>
       </div>
