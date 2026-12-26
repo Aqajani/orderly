@@ -36,13 +36,15 @@ export default function Home() {
     handleNewStatusValue,
     handleNewTotalValue,
     handleCustomerId,
-    resetForm,
+    isFormOpen,
+    handleToggleForm,
+    resetAndCloseForm,
   } = useAddOrderForm();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const success = await addOrder(newOrderData);
-    if (success) resetForm();
+    if (success) resetAndCloseForm();
   }
 
   const orders = ordersState.status === "success" ? ordersState.orders : [];
@@ -106,6 +108,8 @@ export default function Home() {
         onNewStatusValue={handleNewStatusValue}
         onNewTotalValue={handleNewTotalValue}
         onCustomerId={handleCustomerId}
+        isFormOpen={isFormOpen}
+        onToggleForm={handleToggleForm}
         onSubmit={handleSubmit}
       />
       {actionError && <p className="text-red-500">{actionError}</p>}
