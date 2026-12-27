@@ -1,7 +1,30 @@
-function Header() {
+interface HeaderProps {
+  onOpen: () => void;
+}
+function Header({ onOpen }: HeaderProps) {
   return (
-    <header className="p-3 mb-3 border-b-2 text-center">
-      <h1>Orders Dashboard</h1>
+    <header className="p-3 mb-3 border-b-2 grid grid-cols-3">
+      <button
+        type="button"
+        aria-label="Open Menu"
+        onClick={onOpen}
+        className="cursor-pointer w-6 md:hidden"
+      >
+        <svg
+          aria-hidden="true"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+        >
+          <path d="M4 6H20 M4 12H20 M4 18H20" />
+        </svg>
+      </button>
+
+      <h1 className="col-start-2 justify-self-center">Orders Dashboard</h1>
     </header>
   );
 }

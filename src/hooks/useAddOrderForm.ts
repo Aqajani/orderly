@@ -12,6 +12,7 @@ const INITIAL_FORM: NewOrderData = {
 
 export function useAddOrderForm() {
   const [newOrderData, setNewOrderData] = useState<NewOrderData>(INITIAL_FORM);
+  const [isFormOpen, setIsFormOpen] = useState<boolean>(false);
 
   function handleNewCustomerName(e: React.ChangeEvent<HTMLInputElement>) {
     setNewOrderData((prev) => ({ ...prev, name: e.target.value }));
@@ -28,9 +29,13 @@ export function useAddOrderForm() {
   function handleCustomerId(e: React.ChangeEvent<HTMLSelectElement>) {
     setNewOrderData((perv) => ({ ...perv, customerId: e.target.value }));
   }
+  function handleToggleForm() {
+    setIsFormOpen((perv) => !perv);
+  }
 
-  function resetForm() {
+  function resetAndCloseForm() {
     setNewOrderData(INITIAL_FORM);
+    setIsFormOpen(false);
   }
   return {
     newOrderData,
@@ -38,6 +43,8 @@ export function useAddOrderForm() {
     handleNewStatusValue,
     handleNewTotalValue,
     handleCustomerId,
-    resetForm,
+    isFormOpen,
+    handleToggleForm,
+    resetAndCloseForm,
   };
 }
