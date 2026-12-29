@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Orderly
 
-## Getting Started
+**Orderly is an admin dashboard for managing orders and customers. Data is stored in Supabase (PostgreSQL).**
 
-First, run the development server:
+## 🖥️ Desktop Preview
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+<p align="center">
+    <img
+    src="./docs/screenshots/dashboard-desktop.png"
+    width="850"
+    alt="dashboard on desktop"
+    />
+</p>
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📱 Mobile Preview
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+<p align="center">
+    <img
+    src="./docs/screenshots/dashboard-mobile.png"
+    width="350"
+    alt="dashboard on mobile"
+    />
+</p>
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Features
 
-## Learn More
+- Statistics for sales, customers and orders
+- Search, status filter and sorting by amount
+- Order creation, updating and deletion
+- Responsive layout
 
-To learn more about Next.js, take a look at the following resources:
+## Tech Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- React
+- Next.js (App Router, Route Handlers)
+- TypeScript
+- Supabase (PostgreSQL)
+- Tailwind CSS
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Prerequisites
 
-## Deploy on Vercel
+- Install [Node.js v26](https://nodejs.org/en/download) for using npm
+- Install [Git](https://git-scm.com)
+- Create a project in [Supabase](https://supabase.com), if you don't have an account yet, create one
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Installation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**1. Clone the code**
+
+    ```bash
+    git clone https://github.com/Aqajani/orderly.git
+    cd orderly
+    ```
+
+**2. Install dependencies**
+
+    ```bash
+    npm install
+    ```
+
+**3. Open the SQL Editor in your Supabase project and run the contents of the SQL files in the `db` folder in the following order:**
+
+- `01_customers.sql`
+- `02_orders.sql`
+- `03_seed_data.sql`
+- `04_grant_crud_to_role.sql`
+- `05_create_order_function.sql`
+
+**4. Create the `.env.local` file by copying `.env.example`.**
+
+In your Supabase project, click **Connect**, select **Server Build APIs**, and copy your `SUPABASE_URL` and `SUPABASE_SECRET_KEY`. Then, open `.env.local` and replace the placeholder values with your actual credentials.
+
+**Warning:** Never commit `.env.local` to version control or expose your `SUPABASE_SECRET_KEY`. Keep secret keys on the server side only.
+
+**5. Start dev server**
+
+    ```bash
+    npm run dev
+    ```
+
+**6. Visit `http://localhost:3000`**
+
+## Roadmap
+
+- [x] Order management admin dashboard
+- [ ] Polish the dashboard UI
+- [ ] Authentication
+- [ ] Landing page
+
+## Known Limitations
+
+- Authentication has not been implemented yet. As a result, anyone with access to the project can change the data. For this reason, the project has not been deployed yet.
+
+## License
+
+[MIT](LICENSE)
